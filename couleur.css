@@ -173,7 +173,7 @@ thead small{font-weight:400}
 .officiel .ref{background:#fff;vertical-align:bottom;padding:.5rem .3rem}
 .officiel .ref div{height:19rem;font-size:.66rem;line-height:1.3;color:#333a25}
 .officiel .ref ul{list-style:none;margin:0;padding:0}
-.officiel .ref li::before{content:"• "}
+.officiel .ref li::before{content:"▸"}
 .officiel .bande td{background:var(--sauge-100);text-align:center;font-weight:700;color:var(--kaki-800)}
 .officiel tbody:not(.identite) td{background:#fff}
 .officiel tbody .bande td{background:var(--sauge-100)}
@@ -181,3 +181,4 @@ thead small{font-weight:400}
 .officiel .periode{text-align:center;font-size:.76rem;white-space:nowrap}
 .officiel .coche{text-align:center;vertical-align:middle;font-weight:700;font-size:1rem;color:var(--kaki-800)}
 @media print{.officiel{min-width:0;font-size:.7rem}}
+.officiel tr.vide td{height:1.9rem}

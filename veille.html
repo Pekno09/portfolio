@@ -32,16 +32,16 @@
 
         <!-- 1. Titre -->
         <section class="diapo titre" data-titre="Titre">
-            <span class="etiquette">Veille technologique · mise à jour le 1<sup>er</sup> novembre 2026</span>
-            <h1>Les processeurs : conception, gravure et marché</h1>
+            <span class="etiquette">Veille technologique · mise à jour le 5 décembre 2026</span>
+            <h1>Les failles de sécurité des processeurs</h1>
             <p>
-                Comment une puce est conçue et gravée, pourquoi elle devient de plus en plus fine,
-                comment le marché évolue et comment les puces imparfaites sont réutilisées.
+                Comment un administrateur système peut-il protéger son infrastructure face aux vulnérabilités
+                matérielles des processeurs, sans trop sacrifier les performances ?
             </p>
             <button type="button" class="bouton" data-suivant>Commencer</button>
         </section>
 
-        <!-- 2. Définition -->
+        <!-- 2. La veille -->
         <section class="diapo" data-titre="La veille">
             <span class="etiquette">Introduction</span>
             <h2>Qu’est-ce que la veille technologique ?</h2>
@@ -49,17 +49,17 @@
                 <div>
                     <h3>Définition</h3>
                     <p>
-                        Un processus organisé et continu qui consiste à surveiller les évolutions techniques d’un domaine
-                        (logiciels, matériels, réseaux, IA, cybersécurité…) : collecter, analyser et diffuser des informations
-                        pertinentes pour anticiper les changements.
+                        Un processus organisé et continu qui consiste à surveiller les évolutions techniques d’un domaine :
+                        collecter, trier, analyser et diffuser des informations fiables pour anticiper les changements.
+                        C’est une partie de la veille informationnelle, centrée sur les techniques et les outils.
                     </p>
                 </div>
                 <div>
-                    <h3>Pourquoi c’est important pour moi</h3>
+                    <h3>Pourquoi ce sujet</h3>
                     <p>
-                        Les technologies évoluent très vite. La veille permet de garder ses compétences à jour, de repérer
-                        les tendances, d’anticiper les risques (fins de support, hausses de prix du matériel, ruptures
-                        d’approvisionnement) et de montrer sa capacité à apprendre en autonomie.
+                        Il relie trois parties de ma formation SISR : la sécurité, le matériel et la virtualisation,
+                        que j’utilise en cours avec Proxmox. Et il évolue encore : de nouvelles failles sont publiées
+                        chaque année, jusqu’en 2026.
                     </p>
                 </div>
             </div>
@@ -70,141 +70,166 @@
             <span class="etiquette">Méthode</span>
             <h2>Ma méthode de veille</h2>
             <div class="etapes">
-                <div class="etape"><b>Définir le périmètre</b><span>Les processeurs, de leur conception à leur fabrication, et l’évolution du marché.</span></div>
-                <div class="etape"><b>Identifier les sources</b><span>Vidéo de vulgarisation d’Yvan Casta (<span class="todo">titre exact</span>), instituts d’analyse (Counterpoint, TrendForce, IDC), presse spécialisée (Bits&amp;Chips, Macworld, MacRumors).</span></div>
-                <div class="etape"><b>Mettre en place des outils</b><span><span class="todo">à compléter (flux RSS, newsletters, alertes Google…)</span></span></div>
-                <div class="etape"><b>Trier et analyser</b><span>Croiser plusieurs sources, vérifier les dates, distinguer les faits des rumeurs.</span></div>
+                <div class="etape"><b>Définir le périmètre</b><span>Les vulnérabilités matérielles des processeurs et leurs conséquences pour un administrateur.</span></div>
+                <div class="etape"><b>Choisir des sources fiables</b><span>Sources primaires d’abord : CERT-FR, bulletins de sécurité d’Intel et d’AMD, chercheurs. Puis la presse spécialisée pour croiser.</span></div>
+                <div class="etape"><b>Mettre en place des outils</b><span>Flux RSS dans Feedly, alertes Google « faille processeur », « CPU vulnerability », « microcode ». <span class="todo">à confirmer une fois en place</span></span></div>
+                <div class="etape"><b>Trier et analyser</b><span>Pour chaque faille : quoi, qui est touché, gravité (CVSS), correctif, impact pour un admin.</span></div>
+                <div class="etape"><b>Tester</b><span>Vérifier l’état des protections sur notre serveur Proxmox.</span></div>
                 <div class="etape"><b>Archiver et partager</b><span>Cette page, avec les sources datées à la fin.</span></div>
-                <div class="etape"><b>Actualiser</b><span>Suivre les annonces chaque semaine.</span></div>
             </div>
         </section>
 
-        <!-- 4. Conception -->
-        <section class="diapo" data-titre="Conception">
+        <!-- 4. Comprendre le CPU -->
+        <section class="diapo" data-titre="Le principe">
             <span class="etiquette">Mon sujet · 1/6</span>
-            <h2>De la conception à la puce</h2>
-            <div class="etapes">
-                <div class="etape"><b>Conception</b><span>Des entreprises « fabless » (Apple, Nvidia, AMD, Qualcomm) dessinent leurs puces avec des logiciels spécialisés, sans posséder d’usine.</span></div>
-                <div class="etape"><b>Fabrication</b><span>Une fonderie (TSMC, Samsung, Intel Foundry) grave ces dessins sur des galettes de silicium appelées <i>wafers</i>.</span></div>
-                <div class="etape"><b>Test et tri</b><span>Chaque puce est testée puis classée selon ses performances : c’est le « binning ».</span></div>
-                <div class="etape"><b>Assemblage</b><span>Les puces sont découpées, assemblées (packaging) puis intégrées aux produits.</span></div>
-            </div>
-        </section>
-
-        <!-- 5. Gravure -->
-        <section class="diapo" data-titre="Gravure">
-            <span class="etiquette">Mon sujet · 2/6</span>
-            <h2>La gravure : la lithographie EUV</h2>
+            <h2>Le principe : quand la vitesse crée la faille</h2>
             <p>
-                Pour graver des motifs aussi petits, les fonderies utilisent la lithographie par ultraviolets extrêmes (EUV).
-                La nouvelle génération, <b>High-NA EUV</b>, permet de graver des détails encore plus petits, mais coûte très cher.
+                Pour aller plus vite, un processeur moderne n’attend pas : face à une condition (un <code>if</code>),
+                il <b>devine</b> le résultat et exécute la suite à l’avance. C’est l’<b>exécution spéculative</b>.
             </p>
-            <div class="chiffres">
-                <div class="chiffre"><strong>1 seul</strong><span>fournisseur de machines EUV : l’européen ASML <sup>[5]</sup></span></div>
-                <div class="chiffre"><strong>≈ 400 M$</strong><span>par machine High-NA, environ le double de la génération précédente <sup>[5]</sup></span></div>
-                <div class="chiffre"><strong>2028</strong><span>production de masse prévue par Intel en 14A, avec High-NA <sup>[3]</sup></span></div>
-                <div class="chiffre"><strong>2030</strong><span>engagement de TSMC à l’utiliser en production de masse (annoncé en septembre 2026) <sup>[3]</sup></span></div>
+            <div class="etapes">
+                <div class="etape"><b>Prédire</b><span>Le CPU devine le chemin que va prendre le programme (prédiction de branchement).</span></div>
+                <div class="etape"><b>Exécuter à l’avance</b><span>Il calcule la suite sans attendre, et charge des données dans son cache.</span></div>
+                <div class="etape"><b>Annuler</b><span>S’il s’est trompé, il efface les résultats… mais pas les traces laissées dans le cache.</span></div>
+                <div class="etape"><b>Mesurer</b><span>Un attaquant mesure le temps d’accès à la mémoire et en déduit des données secrètes (canal auxiliaire).</span></div>
+            </div>
+            <p class="cle">
+                Ce n’est pas un bug logiciel : c’est un défaut de conception de la puce. On ne peut pas le supprimer,
+                seulement le réduire. On parle de <b>mitigation</b> plutôt que de correction.
+            </p>
+        </section>
+
+        <!-- 5. Spectre et Meltdown -->
+        <section class="diapo" data-titre="Spectre et Meltdown">
+            <span class="etiquette">Mon sujet · 2/6</span>
+            <h2>Spectre et Meltdown : le cas fondateur (janvier 2018)</h2>
+            <p>
+                Découvertes en parallèle par Google Project Zero et des chercheurs universitaires, dont l’université
+                de technologie de Graz <sup>[1]</sup>, ces deux failles touchent des milliards d’appareils.
+            </p>
+            <div class="defile">
+                <table class="journal">
+                    <thead>
+                        <tr><th></th><th>Meltdown</th><th>Spectre</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Identifiants</td><td>CVE-2017-5754</td><td>CVE-2017-5753 et CVE-2017-5715</td></tr>
+                        <tr><td>Processeurs touchés</td><td>Surtout Intel</td><td>Quasiment tous : Intel, AMD, ARM</td></tr>
+                        <tr><td>Ce qui est lu</td><td>La mémoire du noyau, depuis un programme normal</td><td>La mémoire d’un autre programme</td></tr>
+                        <tr><td>Correctif principal</td><td>KPTI (isolation de la mémoire du noyau)</td><td>Retpoline, microcode (IBRS, IBPB)</td></tr>
+                        <tr><td>Aujourd’hui</td><td>Bien corrigé par logiciel</td><td>Encore des variantes publiées</td></tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
-        <!-- 6. Pourquoi plus fin -->
-        <section class="diapo" data-titre="Pourquoi plus fin">
+        <!-- 6. Chronologie -->
+        <section class="diapo" data-titre="Chronologie">
             <span class="etiquette">Mon sujet · 3/6</span>
-            <h2>Pourquoi les puces sont de plus en plus fines</h2>
+            <h2>Un problème qui n’est pas réglé</h2>
+            <div class="defile">
+                <table class="journal">
+                    <thead>
+                        <tr><th>Date</th><th>Faille</th><th>Constructeur</th><th>En une ligne</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Nov. 2026</td><td>ZENeath</td><td>AMD</td><td>Canal auxiliaire par contention sur les puces Zen à chiplets ; AMD le classe comme nouvelle méthode pour exploiter des failles connues <sup>[2]</sup></td></tr>
+                        <tr><td>Oct. 2025</td><td>TEE.fail</td><td>Intel, AMD</td><td>Attaque sur la mémoire DDR5 pour voler des clés dans les zones sécurisées (TEE) <sup>[3]</sup></td></tr>
+                        <tr><td>Août 2023</td><td>Downfall</td><td>Intel</td><td>Fuite de données via l’instruction <i>gather</i> (CVE-2022-40982) <sup>[4]</sup></td></tr>
+                        <tr><td>Juil. 2023</td><td>Zenbleed</td><td>AMD (Zen 2)</td><td>Fuite de registres entre processus (CVE-2023-20593) <sup>[5]</sup></td></tr>
+                        <tr><td>Mai 2019</td><td>MDS (ZombieLoad…)</td><td>Intel</td><td>Fuite via les tampons internes du CPU <sup>[6]</sup></td></tr>
+                        <tr><td>Août 2018</td><td>L1TF / Foreshadow</td><td>Intel</td><td>Lecture du cache L1, y compris entre machines virtuelles <sup>[6]</sup></td></tr>
+                        <tr><td>Janv. 2018</td><td>Spectre, Meltdown</td><td>Intel, AMD, ARM</td><td>Le point de départ <sup>[1]</sup></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="cle">
+                Les constructeurs publient désormais des correctifs en continu : en février 2026, les « Patch Tuesday »
+                d’Intel et d’AMD ont traité plus de 80 vulnérabilités <sup>[7]</sup>.
+            </p>
+        </section>
+
+        <!-- 7. Dangers -->
+        <section class="diapo" data-titre="Les dangers">
+            <span class="etiquette">Mon sujet · 4/6</span>
+            <h2>Quels dangers concrets ?</h2>
             <div class="deux-col">
                 <div>
+                    <h3>Ce que ces failles permettent</h3>
                     <ul>
-                        <li>Plus de transistors sur la même surface : plus de puissance ou moins de consommation.</li>
-                        <li>TSMC annonce pour son 2 nm environ 15 % de performance en plus à consommation égale <sup>[6]</sup>.</li>
-                        <li>Les « nm » ne mesurent plus une taille réelle : c’est un nom commercial de génération.</li>
-                        <li>Les transistors changent de forme : on passe des « FinFET » aux « nanosheets » à grille enveloppante (GAA) <sup>[6]</sup>.</li>
+                        <li><b>Voler des secrets</b> : mots de passe, clés de chiffrement, jetons de session.</li>
+                        <li><b>Traverser l’isolation</b> : un programme lit le noyau, une machine virtuelle lit sa voisine.</li>
+                        <li><b>Rester invisible</b> : de simples mesures de temps, presque aucune trace dans les journaux.</li>
+                        <li><b>Durer</b> : le défaut est dans la puce, le vieux matériel sans mise à jour reste vulnérable.</li>
                     </ul>
                 </div>
                 <div>
-                    <div class="chiffres">
-                        <div class="chiffre"><strong>≈ 30 000 $</strong><span>la galette gravée en 2 nm <sup>[5]</sup></span></div>
-                    </div>
-                    <p class="cle">Plus on grave fin, plus la fabrication coûte cher : c’est l’une des raisons de la hausse du prix du matériel.</p>
+                    <h3>La nuance</h3>
+                    <ul>
+                        <li>L’attaquant doit en général <b>déjà exécuter du code</b> sur la machine.</li>
+                        <li>Les attaques sont complexes et peu de cas d’exploitation réelle sont connus. Intel juge ces failles souvent peu pratiques dans des scénarios réels <sup>[8]</sup>, mais c’est le constructeur qui parle.</li>
+                        <li>Le risque est maximal dans le <b>cloud</b> et la <b>virtualisation partagée</b>.</li>
+                    </ul>
                 </div>
             </div>
+            <p class="cle">Le risque est réel mais ciblé : il est maximal là où des utilisateurs qui ne se font pas confiance partagent le même processeur.</p>
         </section>
 
-        <!-- 7. Fabricants -->
-        <section class="diapo" data-titre="Fabricants">
-            <span class="etiquette">Mon sujet · 4/6</span>
-            <h2>Où en sont les fabricants en 2026 ?</h2>
-            <div class="defile">
-                <table class="journal">
-                    <thead>
-                        <tr><th>Fabricant</th><th>Procédé</th><th>Situation</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>TSMC (Taïwan)</td>
-                            <td>N2 (2 nm), nanosheets</td>
-                            <td>Production de masse lancée au quatrième trimestre 2025 (Fab 20 et Fab 22) <sup>[6]</sup>. Apple a présenté en août 2026 la puce M6, sa première en 2 nm <sup>[11]</sup>.</td>
-                        </tr>
-                        <tr>
-                            <td>Intel (États-Unis)</td>
-                            <td>18A, RibbonFET et alimentation par l’arrière (PowerVia)</td>
-                            <td>Processeurs Panther Lake (Core Ultra série 3), fabriqués à Fab 52 en Arizona, présentés au CES 2026 <sup>[7][15]</sup>.</td>
-                        </tr>
-                        <tr>
-                            <td>Samsung (Corée du Sud)</td>
-                            <td>SF2 (2 nm)</td>
-                            <td>Première puce, l’Exynos 2600, début 2026 <sup>[12]</sup>. Son objectif principal reste d’améliorer le rendement <sup>[1]</sup>.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- 8. Marché -->
-        <section class="diapo" data-titre="Marché">
+        <!-- 8. Rôle de l'admin -->
+        <section class="diapo" data-titre="Le rôle de l’admin">
             <span class="etiquette">Mon sujet · 5/6</span>
-            <h2>L’évolution du marché</h2>
-            <div class="chiffres">
-                <div class="chiffre"><strong>73 %</strong><span>part de TSMC chez les fonderies « pures » aux T1 et T2 2026 <sup>[1]</sup></span></div>
-                <div class="chiffre"><strong>5,9 %</strong><span>part de Samsung au T2 2026, le chinois SMIC suit avec 5,4 % <sup>[2]</sup></span></div>
-                <div class="chiffre"><strong>+17 %</strong><span>croissance prévue par IDC en 2026, pour plus de 360 milliards de dollars <sup>[14]</sup></span></div>
+            <h2>Ce que fait un administrateur</h2>
+            <div class="etapes">
+                <div class="etape"><b>Microcode</b><span>Mise à jour interne du CPU qui ajoute des protections (paquets <code>intel-microcode</code>, <code>amd64-microcode</code>).</span></div>
+                <div class="etape"><b>BIOS / UEFI</b><span>Firmware du constructeur du serveur, sur un Dell via l’iDRAC.</span></div>
+                <div class="etape"><b>Système</b><span>Mises à jour du noyau et de Windows : KPTI, retpoline <sup>[6]</sup>.</span></div>
+                <div class="etape"><b>Configuration</b><span>Désactiver l’Hyper-Threading si besoin, isoler les machines sensibles.</span></div>
+            </div>
+            <div class="deux-col">
+                <div>
+                    <h3>Vérifier sous Linux / Proxmox</h3>
+<pre><code>lscpu | grep -i -A20 vulnerab
+grep . /sys/devices/system/cpu/vulnerabilities/*</code></pre>
+                </div>
+                <div>
+                    <h3>Vérifier sous Windows</h3>
+<pre><code>Install-Module SpeculationControl
+Get-SpeculationControlSettings</code></pre>
+                </div>
             </div>
             <p class="cle">
-                Les chiffres varient selon la méthode : la part de TSMC tombe à environ 34 % si l’on compte aussi les usines
-                internes des grands industriels <sup>[13]</sup>. Il faut toujours préciser la source.
-            </p>
-            <p>
-                Risque : une grande partie des puces les plus avancées dépend d’une seule entreprise et d’un seul pays,
-                ce qui rend les approvisionnements fragiles.
+                Le compromis : les protections coûtent des performances. Sur un hôte partagé entre plusieurs clients,
+                on active tout. Sur une machine isolée qui n’exécute que du code de confiance, on peut en désactiver
+                certaines, en connaissance de cause.
             </p>
         </section>
 
-        <!-- 9. Binning -->
-        <section class="diapo" data-titre="Binning">
+        <!-- 9. Virtualisation -->
+        <section class="diapo" data-titre="Virtualisation">
             <span class="etiquette">Mon sujet · 6/6</span>
-            <h2>Les puces imparfaites : le « binning » chez Apple</h2>
+            <h2>Le lien avec la virtualisation et notre serveur Proxmox</h2>
             <p>
-                Quand une puce a un défaut, le fabricant peut désactiver la partie défectueuse (par exemple un cœur graphique)
-                et la vendre comme une version moins puissante. On obtient ainsi plus de puces utilisables par wafer, pour un coût plus bas <sup>[8]</sup>.
+                Toutes les machines virtuelles d’un hôte tournent sur le même processeur physique, avec les mêmes caches.
+                Une faille matérielle peut donc percer l’isolation par en dessous, là où l’hyperviseur ne voit rien.
+                Même les VM « confidentielles » (Intel TDX, AMD SEV) sont étudiées par les chercheurs <sup>[9]</sup>.
             </p>
-            <div class="defile">
-                <table class="journal">
-                    <thead>
-                        <tr><th>Produit</th><th>Puce</th><th>Ce qui est désactivé</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>MacBook Air d’entrée (2020)</td><td>M1</td><td>7 cœurs GPU au lieu de 8 <sup>[8]</sup></td></tr>
-                        <tr><td>iPhone 17e</td><td>A19</td><td>1 cœur GPU de moins, environ 20 % de performance graphique en moins <sup>[8]</sup></td></tr>
-                        <tr><td>MacBook Air d’entrée (2026)</td><td>M5</td><td>8 cœurs GPU au lieu de 10 <sup>[9]</sup></td></tr>
-                        <tr><td>iPhone Air</td><td>A19 Pro</td><td>1 cœur GPU sur 6 <sup>[9]</sup></td></tr>
-                        <tr><td>MacBook Neo</td><td>A18 Pro</td><td>5 cœurs GPU, un de moins que la version d’iPhone <sup>[10]</sup></td></tr>
-                    </tbody>
-                </table>
+            <div class="deux-col">
+                <div>
+                    <h3>Les scénarios</h3>
+                    <ul>
+                        <li><b>VM vers VM</b> : lire les données d’une machine voisine.</li>
+                        <li><b>VM vers hôte</b> : lire la mémoire de l’hyperviseur.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Sur notre Dell PowerEdge R630</h3>
+                    <ul>
+                        <li>État des protections avec <code>lscpu</code> : <span class="todo">capture à ajouter</span></li>
+                        <li>Microcode installé : <span class="todo">à vérifier</span></li>
+                        <li>Version du BIOS dans l’iDRAC : <span class="todo">à vérifier</span></li>
+                    </ul>
+                </div>
             </div>
-            <p class="cle">
-                Nuance : toutes les puces « binnées » ne sont pas défectueuses. Apple désactive parfois des cœurs qui fonctionnent
-                pour séparer ses gammes <sup>[9]</sup>. Intel et AMD font pareil depuis longtemps (i3, i5, i7, i9). Selon le Wall Street Journal,
-                depuis 2021 Apple a sorti six puces de la série A avec un cœur graphique désactivé <sup>[10]</sup>.
-            </p>
         </section>
 
         <!-- 10. Analyse -->
@@ -212,34 +237,28 @@
             <span class="etiquette">Conclusion</span>
             <h2>Mon analyse</h2>
             <ul>
-                <li>Connaître la génération et la finesse d’un processeur aide à choisir un serveur : consommation, chaleur à évacuer, nombre de cœurs pour la virtualisation.</li>
-                <li>Le coût de fabrication de plus en plus élevé explique en partie la hausse du prix du matériel.</li>
-                <li>La dépendance à quelques fonderies est un risque d’approvisionnement à prendre en compte dans un projet d’infrastructure.</li>
-                <li><span class="todo">à compléter avec ton avis personnel et un lien avec ton projet Proxmox</span></li>
+                <li>Les failles matérielles ne se corrigent pas une fois pour toutes : il faut une veille continue et des mises à jour régulières du microcode, du BIOS et du système.</li>
+                <li>Un administrateur doit évaluer son contexte avant de choisir entre sécurité et performances.</li>
+                <li>Le vieux matériel qui ne reçoit plus de mises à jour devient un risque à prévoir dans un projet d’infrastructure.</li>
+                <li><span class="todo">à compléter avec ton avis personnel et le résultat sur le serveur Proxmox</span></li>
             </ul>
         </section>
 
         <!-- 11. Sources -->
         <section class="diapo" data-titre="Sources">
             <span class="etiquette">Sources</span>
-            <h2>Sources consultées (le 1<sup>er</sup> novembre 2026)</h2>
+            <h2>Sources consultées (décembre 2026)</h2>
             <ol class="sources">
-                <li value="1">Counterpoint Research, <i>Global Semiconductor Foundry Market Share</i> (août 2026) : <a href="https://counterpointresearch.com/insights/global-semiconductor-foundry-market-share/" target="_blank" rel="noopener">counterpointresearch.com</a></li>
-                <li value="2">TrendForce, <i>Global Foundry Revenue 2Q26</i> (9 septembre 2026) : <a href="https://www.trendforce.com/presscenter/news/20260909-13225.html" target="_blank" rel="noopener">trendforce.com</a></li>
-                <li value="3">Bits&amp;Chips, <i>TSMC embraces high-NA EUV</i> (8 septembre 2026) : <a href="https://bits-chips.com/?p=233416" target="_blank" rel="noopener">bits-chips.com</a></li>
-                <li value="4">TrendForce News, <i>ASML expects first High-NA EUV products</i> (20 mai 2026) : <a href="https://www.trendforce.com/news/2026/05/20/news-asml-expects-first-high-na-euv-memory-logic-products-within-months-amid-tsmcs-cost-driven-delay/" target="_blank" rel="noopener">trendforce.com</a></li>
-                <li value="5">Tech Wire Asia, <i>ASML’s High-NA EUV tools are production-ready</i> (27 février 2026) : <a href="https://techwireasia.com/2026/02/asml-high-na-euv-ai-chip-production-asia/" target="_blank" rel="noopener">techwireasia.com</a></li>
-                <li value="6">Gigazine, <i>TSMC quietly begins mass production of 2nm semiconductors</i> (5 janvier 2026) : <a href="https://gigazine.net/gsc_news/en/20260105-tsmc-2nm/" target="_blank" rel="noopener">gigazine.net</a></li>
-                <li value="7">Maginative, <i>Intel unveils Panther Lake, first Core Ultra on 18A Process</i> (2025) : <a href="https://www.maginative.com/intel-unveils-panther-lake-first-core-ultra-on-18a-process" target="_blank" rel="noopener">maginative.com</a></li>
-                <li value="8">Macworld, <i>Apple’s chip binning explained</i> (12 avril 2026) : <a href="https://www.macworld.com/article/3107278/apples-chip-binning-explained-what-is-it-and-why-does-it-matter.html" target="_blank" rel="noopener">macworld.com</a></li>
-                <li value="9">Cult of Mac, <i>How Apple uses faulty silicon to power new devices</i> (2026) : <a href="https://www.cultofmac.com/news/apple-chip-binning" target="_blank" rel="noopener">cultofmac.com</a></li>
-                <li value="10">VietNamNet, <i>Apple turns flawed iPhone chips into MacBook Neo sales goldmine</i> (2026, d’après le Wall Street Journal) : <a href="https://vietnamnet.vn/en/apple-turns-flawed-iphone-chips-into-macbook-neo-sales-goldmine-2517332.html" target="_blank" rel="noopener">vietnamnet.vn</a></li>
-                <li value="11">MacRumors, <i>Apple Reveals M6 as First-Ever 2nm Chip</i> (25 août 2026) : <a href="https://macrumors.com/guide/2nm/" target="_blank" rel="noopener">macrumors.com</a></li>
-                <li value="12">TechInsights, <i>McClean Report May 2026</i> (8 juin 2026) : <a href="https://www.techinsights.com/ja/node/61785" target="_blank" rel="noopener">techinsights.com</a></li>
-                <li value="13">Yole Group, <i>Three misconceptions about the $402B semiconductor foundry industry</i> (2026) : <a href="https://www.yolegroup.com/strategy-insights/three-misconceptions-about-the-402b-semiconductor-foundry-industry/" target="_blank" rel="noopener">yolegroup.com</a></li>
-                <li value="14">EE Times Asia, <i>Foundry 2.0 Market Projected to Grow 17% in 2026</i> (19 avril 2026, prévision IDC) : <a href="https://www.pulse.bot/semiconductors/news/foundry-20-market-projected-to-grow-17-in-2026-amid-ai-compute-boom-b39471b1-ef6a-493d-b029-f124e74ce070/" target="_blank" rel="noopener">pulse.bot</a></li>
-                <li value="15">Digitimes, <i>CES 2026 : Intel’s 18A Panther Lake</i> (6 janvier 2026) : <a href="https://www.digitimes.com/news/a20260106PD236.html" target="_blank" rel="noopener">digitimes.com</a></li>
-                <li value="16">Yvan Casta, <i><span class="todo">titre exact de la vidéo</span></i>, vidéo YouTube (<span class="todo">date de publication</span>), vue le <span class="todo">date</span> : <a href="COLLE-LE-LIEN-ICI" target="_blank" rel="noopener">youtube.com</a></li>
+                <li value="1">Graz University of Technology, <i>Meltdown and Spectre</i>, site des chercheurs : <a href="https://meltdownattack.com/" target="_blank" rel="noopener">meltdownattack.com</a></li>
+                <li value="2">AMD, <i>Contention-Based Side Channels in AMD CPUs</i>, bulletin AMD-SB-7051 (4 novembre 2026) : <a href="https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7051.html" target="_blank" rel="noopener">amd.com</a></li>
+                <li value="3">SecurityWeek, rubrique <i>CPU vulnerability</i> : <a href="https://www.securityweek.com/topics/cpu-vulnerability/" target="_blank" rel="noopener">securityweek.com</a></li>
+                <li value="4">NIST, <i>CVE-2022-40982</i> (Downfall) : <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-40982" target="_blank" rel="noopener">nvd.nist.gov</a></li>
+                <li value="5">NIST, <i>CVE-2023-20593</i> (Zenbleed) : <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-20593" target="_blank" rel="noopener">nvd.nist.gov</a></li>
+                <li value="6">Documentation du noyau Linux, <i>Hardware vulnerabilities</i> : <a href="https://docs.kernel.org/admin-guide/hw-vuln/index.html" target="_blank" rel="noopener">docs.kernel.org</a></li>
+                <li value="7">SecurityWeek, <i>Chipmaker Patch Tuesday: Over 80 Vulnerabilities Addressed by Intel and AMD</i> (février 2026) : <a href="https://securityweek.com/chipmaker-patch-tuesday-over-80-vulnerabilities-addressed-by-intel-and-amd" target="_blank" rel="noopener">securityweek.com</a></li>
+                <li value="8">Intel, <i>Breaking the Root of Trust: Five Significant Hardware Vulnerabilities 2023-2025</i> : <a href="https://www.intel.com/content/www/us/en/security/security-practices/blogs/five-significant-hardware-vulnerabilities-2025.html" target="_blank" rel="noopener">intel.com</a></li>
+                <li value="9">AMD, <i>TDXRay: Microarchitectural Side-Channel Analysis of Intel TDX</i>, bulletin AMD-SB-3044 : <a href="https://www.amd.com/en/resources/product-security/bulletin/amd-sb-3044.html" target="_blank" rel="noopener">amd.com</a></li>
+                <li value="10">CERT-FR (ANSSI), alertes et avis de sécurité : <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">cert.ssi.gouv.fr</a></li>
             </ol>
         </section>
 

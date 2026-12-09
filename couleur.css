@@ -186,3 +186,6 @@ thead small{font-weight:400}
 .officiel .coche{text-align:center;vertical-align:middle;font-weight:700;font-size:1rem;color:var(--kaki-800)}
 @media print{.officiel{min-width:0;font-size:.7rem}}
 .officiel tr.vide td{height:1.9rem}
+
+.liste-docs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.5rem}
+.liste-docs a{display:block;padding:.6rem .8rem;border:1px solid currentColor;border-radius:6px;text-decoration:none}

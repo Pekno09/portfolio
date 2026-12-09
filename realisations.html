@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets et TP – Portfolio d’Aymane Aber</title>
+    <link rel="stylesheet" href="couleur.css">
+</head>
+<body>
+
+<aside>
+    <div>
+        <p class="nom">Aymane Aber</p>
+        <p class="role">Étudiant en BTS SIO, option SISR<br>Paris</p>
+    </div>
+
+    <nav aria-label="Navigation principale">
+        <a href="index.html">Présentation</a>
+        <a href="veille.html">Veille technologique</a>
+        <a href="realisations.html" aria-current="page">Projets et TP</a>
+        <a href="e5.html">Épreuve E5</a>
+        <a href="exp.html">Expérience</a>
+    </nav>
+
+    <p class="liens">
+        <a href="https://github.com/Pekno09">GitHub</a>
+        <a href="mailto:aymaneaber7@icloud.com">aymaneaber7@icloud.com</a>
+    </p>
+</aside>
+
+<main>
+    <h1>Projets et TP</h1>
+    <p class="intro-real">Toutes mes réalisations de BTS SIO SISR, avec leur documentation complète à ouvrir en PDF. Les réalisations mises en avant sont celles que je présente à l’épreuve E6.</p>
+
+    <h2 class="titre-rubrique">Projets</h2>
+    <div class="reals">
+        <article class="real phare">
+            <p class="real-meta">Projet · en binôme · 28/09/26 → 18/11/26 · Packet Tracer · fiche E6 n° 2</p>
+            <h3>PPE M2L – Maquette de l’infrastructure réseau</h3>
+            <p>Construction en 8 versions du réseau de la Maison des Ligues : un VLAN par service et par ligue, deux routeurs reliés en OSPF, DHCP sur deux serveurs avec relais, DMZ publiée par NAT, Spanning-Tree, administration en SSH et règles d’accès (ACL).</p>
+            <ul class="tags"><li>VLAN / 802.1Q</li><li>OSPF</li><li>DHCP</li><li>DMZ · NAT</li><li>STP</li><li>SSH</li><li>ACL</li></ul>
+            <div class="docs-liste"><a class="doc" href="docs/M2L_Mission2_V1.pdf" target="_blank" rel="noopener"><span>PDF</span>V1 · Topologie et adressage</a><a class="doc" href="docs/M2L_Mission2_V2.pdf" target="_blank" rel="noopener"><span>PDF</span>V2 · VLAN et inter-VLAN</a><a class="doc" href="docs/M2L_Mission2_V3.pdf" target="_blank" rel="noopener"><span>PDF</span>V3 · OSPF</a><a class="doc" href="docs/M2L_Mission2_V4.pdf" target="_blank" rel="noopener"><span>PDF</span>V4 · DHCP, relais, DNS</a><a class="doc" href="docs/M2L_Mission2_V5.pdf" target="_blank" rel="noopener"><span>PDF</span>V5 · DMZ, NAT/PAT</a><a class="doc" href="docs/M2L_Mission2_V6.pdf" target="_blank" rel="noopener"><span>PDF</span>V6 · Spanning-Tree</a><a class="doc" href="docs/M2L_Mission2_V7.pdf" target="_blank" rel="noopener"><span>PDF</span>V7 · VLAN 99 et SSH</a><a class="doc" href="docs/M2L_Mission2_V8_ACL.pdf" target="_blank" rel="noopener"><span>PDF</span>V8 · Règles d’accès (ACL)</a><a class="doc" href="docs/M2L_Plan_adressage.pdf" target="_blank" rel="noopener"><span>PDF</span>Plan d’adressage IP</a></div>
+        </article>
+        <article class="real">
+            <p class="real-meta">Projet de classe · groupe de 5 · 01/09/26 → 31/10/26</p>
+            <h3>Installation de Proxmox VE sur un Dell PowerEdge R630</h3>
+            <p>Installation physique du serveur en baie, installation et configuration de Proxmox VE, documentation technique remise au groupe.</p>
+            <ul class="tags"><li>Proxmox</li><li>Virtualisation</li><li>Matériel serveur</li></ul>
+            <div class="docs-liste"><span class="doc vide">Documentation à venir</span></div>
+        </article>
+        <article class="real">
+            <p class="real-meta">Projet de groupe · 6 mois · 01/09/26 → 31/03/27</p>
+            <h3>Plateforme d’export par conteneurs maritimes</h3>
+            <p>Plateforme de mise en relation entre exportateurs et transporteurs. Mon rôle : création et configuration du réseau et du serveur.</p>
+            <ul class="tags"><li>Réseau</li><li>Serveur</li><li>Mode projet</li></ul>
+            <div class="docs-liste"><span class="doc vide">Projet en cours</span></div>
+        </article>
+    </div>
+
+    <h2 class="titre-rubrique">Travaux pratiques</h2>
+    <div class="reals">
+        <article class="real phare">
+            <p class="real-meta">TP · 28/09/26 → 05/10/26 · VMware · fiche E6 n° 1</p>
+            <h3>Windows Server 2022 : DHCP et DNS du domaine AA.local</h3>
+            <p>Serveur Windows Server 2022 et client Windows 10 en machines virtuelles : étendue DHCP, zones DNS directe et inverse, options 003/006/015, tests ipconfig, ping et nslookup.</p>
+            <ul class="tags"><li>Windows Server</li><li>DHCP</li><li>DNS</li></ul>
+            <div class="docs-liste"><a class="doc" href="docs/TP_Windows_Server_DHCP.pdf" target="_blank" rel="noopener"><span>PDF</span>Installation et DHCP</a><a class="doc" href="docs/TP_Windows_Server_DNS.pdf" target="_blank" rel="noopener"><span>PDF</span>DNS</a></div>
+        </article>
+        <article class="real">
+            <p class="real-meta">TP · 16/11/26 · Debian 13 sous Proxmox</p>
+            <h3>Sécurisation de l’accès d’administration (Hardening Linux)</h3>
+            <p>Connexion SSH par clé ed25519 uniquement, root interdit en SSH, élévation par sudo et traçabilité des actions dans les journaux.</p>
+            <ul class="tags"><li>Debian</li><li>SSH</li><li>sudo</li><li>ANSSI</li></ul>
+            <div class="docs-liste"><a class="doc" href="docs/Hardening_Linux.pdf" target="_blank" rel="noopener"><span>PDF</span>Documentation Hardening</a></div>
+        </article>
+        <article class="real">
+            <p class="real-meta">TP · 16/11/26 · Ubuntu</p>
+            <h3>Supervision avec Nagios</h3>
+            <p>Installation de Nagios Core 4 avec Apache, réglage de l’interface web et vérification du fonctionnement des services supervisés.</p>
+            <ul class="tags"><li>Supervision</li><li>Nagios</li><li>Apache</li></ul>
+            <div class="docs-liste"><a class="doc" href="docs/Nagios_installation.pdf" target="_blank" rel="noopener"><span>PDF</span>Documentation d’installation</a></div>
+        </article>
+        <article class="real">
+            <p class="real-meta">TP · 30/09/26 → 13/10/26 · Packet Tracer</p>
+            <h3>Spanning-Tree : redondance et tolérance aux pannes</h3>
+            <p>Élection du pont racine, rôles des ports, reconvergence après la coupure d’un lien et réglage des priorités.</p>
+            <ul class="tags"><li>STP</li><li>Commutation</li><li>Continuité de service</li></ul>
+            <div class="docs-liste"><a class="doc" href="docs/TP_Spanning_Tree.pdf" target="_blank" rel="noopener"><span>PDF</span>Compte rendu</a></div>
+        </article>
+        <article class="real">
+            <p class="real-meta">TP · 09/09/26 → 16/09/26 · Packet Tracer</p>
+            <h3>DHCP, VLAN et routeur</h3>
+            <p>Service DHCP dans un réseau segmenté en VLAN, avec agent relais sur le routeur.</p>
+            <ul class="tags"><li>DHCP</li><li>VLAN</li><li>Relais DHCP</li></ul>
+            <div class="docs-liste"><a class="doc" href="docs/TP_DHCP_VLAN_Routeur.pdf" target="_blank" rel="noopener"><span>PDF</span>Documentation technique</a></div>
+        </article>
+        <article class="real">
+            <p class="real-meta">TP · 02/11/26 · Packet Tracer</p>
+            <h3>QoS sur routeur Cisco</h3>
+            <p>Priorisation des flux par marquage DSCP : classe, politique, application sur l’interface et vérification du marquage.</p>
+            <ul class="tags"><li>QoS</li><li>DSCP</li><li>Cisco</li></ul>
+            <div class="docs-liste"><a class="doc" href="docs/TP_QoS_Cisco.pdf" target="_blank" rel="noopener"><span>PDF</span>Documentation technique</a></div>
+        </article>
+    </div>
+
+    <section class="carte">
+        <h2>Tableau de synthèse E5</h2>
+        <p>Le récapitulatif officiel de toutes ces réalisations et des compétences mobilisées.</p>
+        <a class="bouton" href="e5.html">Voir l’épreuve E5</a>
+        <a class="bouton" href="docs/Tableau_synthese_E5_ABER_Aymane.pdf" target="_blank" rel="noopener">📄 Tableau rempli (PDF)</a>
+    </section>
+</main>
+
+</body>
+</html>
